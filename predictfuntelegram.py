@@ -1,6 +1,7 @@
 import requests
 import os
 import html
+import asyncio
 from datetime import datetime, timedelta, date, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
@@ -607,6 +608,8 @@ def main():
 
     print("Bot started")
 
+    # Python 3.14+ may not provide a default loop in main thread.
+    asyncio.set_event_loop(asyncio.new_event_loop())
     app.run_polling(drop_pending_updates=True)
 
 
